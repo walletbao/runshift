@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>RUNSHIFT / Works on My Machine!</title>
+  <meta name="theme-color" content="#121323">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="board.css" id="boardStyles" media="not all">
+  <script>window.Games = {};</script>
+  <script defer src="league.js"></script>
+  <script defer src="sfx.js"></script>
+  <script defer src="clipboard.js"></script>
+  <script defer src="effects.js"></script>
+  <script defer src="race.js"></script>
+  <script defer src="board.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main id="station">
+    <header>
+      <div class="wordmark"><img src="mark.svg" alt=""><h1>RUN<span>SHIFT</span></h1></div>
+      <div class="rival"><i></i><span id="target">PACE CAR 07</span><b id="goal">37.00s</b></div>
+      <div class="tools">
+        <a href="?board=1" target="_blank" rel="noopener" title="Open today's live board on a second display" aria-label="Open live board">
+          <svg viewBox="0 0 24 24"><path d="M2 21V10H8V21M8 21V4H16V21M16 21V14H22V21M1 21H23"/></svg><span>Live board ↗</span>
+        </a>
+        <button id="sound" aria-label="Mute audio" title="Mute audio"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path id="waves" d="M16 8q4 4 0 8m3-11q7 7 0 14"/></svg></button>
+        <button id="expand" title="Fullscreen (F)" aria-label="Fullscreen"><svg viewBox="0 0 24 24"><path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"/></svg></button>
+      </div>
+    </header>
+    <div class="viewport">
+      <canvas width="1600" height="900" id="race" tabindex="0" aria-label="Move left to hide red walls, right to bridge gaps. Pull left at the gold stripe to copy a ramp. Press Space when the clipboard turns green."></canvas>
+      <div id="message" role="status">Loading the coast…</div>
+      <section id="result" hidden aria-live="polite">
+        <div id="badge"></div>
+        <h2 id="resultTitle"></h2>
+        <strong id="time"></strong><span id="delta"></span>
+        <div id="detail"></div>
+        <div id="next"></div>
+      </section>
+    </div>
+    <footer>
+      <label for="driver" id="driverLabel">DRIVER<input id="driver" autocomplete="off" spellcheck="false" maxlength="3" placeholder="---" aria-label="Optional three-character tag"></label>
+      <div class="brief"><strong id="call">Move the window, not the car.</strong><span id="tip">Left hides walls. Right builds bridges. Drag or use ← →.</span></div>
+      <div class="actions">
+        <button id="reset" title="Reset (R)" aria-label="Reset"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg></button>
+        <button id="action" disabled>Loading</button>
+      </div>
+    </footer>
+    <noscript>This game needs JavaScript.</noscript>
+  </main>
+</body>
+</html>

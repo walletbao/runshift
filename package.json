@@ -1,0 +1,11 @@
+{
+  "name": "runshift",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Works on My Machine! A window-shifting time trial for one input station and a local live board.",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node server.cjs",
+    "test": "node --test"
+  }
+}
